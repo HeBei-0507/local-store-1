@@ -26,7 +26,7 @@ const handleSelect = (path) => {
     <aside class="layout-sidebar">
       <div class="logo-block">
         <h2>招聘大数据分析</h2>
-        <p>Vue3 + Spring Boot + Hadoop</p>
+        <p></p>
       </div>
       <el-menu :default-active="activeMenu" class="menu-panel" @select="handleSelect">
         <el-menu-item v-for="item in menus" :key="item.path" :index="item.path">

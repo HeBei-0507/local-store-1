@@ -50,10 +50,13 @@ public class CsvBootstrapInitializer {
         Path configuredPath = Path.of(configured).normalize();
         List<Path> candidates = new ArrayList<>();
         candidates.add(configuredPath);
-        candidates.add(Path.of(System.getProperty("user.dir"), configured).normalize());
+        if (!configuredPath.isAbsolute()) {
+            candidates.add(Path.of(System.getProperty("user.dir"), configured).normalize());
+        }
         candidates.add(Path.of(System.getProperty("user.dir"), "..", "..", "岗位数据").normalize());
         candidates.add(Path.of(System.getProperty("user.dir"), "..", "岗位数据").normalize());
         candidates.add(Path.of("d:\\GitHub-LocalStore\\local-store-1\\BigData\\岗位数据").normalize());
+        candidates.add(Path.of("d:\\GitHub-LocalStore\\local-store-1\\BigData\\data").normalize());
 
         for (Path candidate : candidates) {
             if (Files.exists(candidate.resolve("jobs.csv"))
@@ -95,29 +98,40 @@ public class CsvBootstrapInitializer {
 
     private Object[] mapJob(CSVRecord record) {
         return new Object[]{
-                record.get("job_id"), record.get("job_title"), record.get("job_category"), record.get("company_name"),
-                record.get("company_size"), record.get("company_type"), record.get("city"), record.get("education"),
-                record.get("experience"), parseInt(record.get("salary_min")), parseInt(record.get("salary_max")), parseInt(record.get("salary_avg")),
-                record.get("skills"), record.get("job_description"), record.get("requirements"), parseSlashDate(record.get("publish_date")),
-                parseInt(record.get("views")), parseInt(record.get("applications"))
+                getValue(record, "job_id"), getValue(record, "job_title"), getValue(record, "job_category"), getValue(record, "company_name"),
+                getValue(record, "company_size"), getValue(record, "company_type"), getValue(record, "city"), getValue(record, "education"),
+                getValue(record, "experience"), parseInt(getValue(record, "salary_min")), parseInt(getValue(record, "salary_max")), parseInt(getValue(record, "salary_avg")),
+                getValue(record, "skills"), getValue(record, "job_description"), getValue(record, "requirements"), parseSlashDate(getValue(record, "publish_date")),
+                parseInt(getValue(record, "views")), parseInt(getValue(record, "applications"))
         };
     }
 
     private Object[] mapCandidate(CSVRecord record) {
         return new Object[]{
-                record.get("candidate_id"), record.get("name"), parseInt(record.get("age")), record.get("gender"), record.get("education"),
-                record.get("experience"), record.get("current_city"), record.get("preferred_cities"), record.get("preferred_categories"),
-                record.get("skills"), parseInt(record.get("expected_salary_min")), parseInt(record.get("expected_salary_max")),
-                parseInt(record.get("expected_salary_avg")), record.get("self_introduction"), parseDashDate(record.get("registration_date"))
+                getValue(record, "candidate_id"), getValue(record, "name"), parseInt(getValue(record, "age")), getValue(record, "gender"), getValue(record, "education"),
+                getValue(record, "experience"), getValue(record, "current_city"), getValue(record, "preferred_cities"), getValue(record, "preferred_categories"),
+                getValue(record, "skills"), parseInt(getValue(record, "expected_salary_min")), parseInt(getValue(record, "expected_salary_max")),
+                parseInt(getValue(record, "expected_salary_avg")), getValue(record, "self_introduction"), parseDashDate(getValue(record, "registration_date"))
         };
     }
 
     private Object[] mapApplication(CSVRecord record) {
         return new Object[]{
-                record.get("application_id"), record.get("job_id"), record.get("candidate_id"), parseSlashDate(record.get("application_date")),
-                parseDouble(record.get("skill_match_score")), parseDouble(record.get("salary_match_score")), parseDouble(record.get("education_match_score")),
-                parseDouble(record.get("experience_match_score")), parseDouble(record.get("total_match_score")), parseInt(record.get("is_matched")), record.get("status")
+                getValue(record, "application_id"), getValue(record, "job_id"), getValue(record, "candidate_id"), parseSlashDate(getValue(record, "application_date")),
+                parseDouble(getValue(record, "skill_match_score")), parseDouble(getValue(record, "salary_match_score")), parseDouble(getValue(record, "education_match_score")),
+                parseDouble(getValue(record, "experience_match_score")), parseDouble(getValue(record, "total_match_score")), parseInt(getValue(record, "is_matched")), getValue(record, "status")
         };
+    }
+
+    private String getValue(CSVRecord record, String header) {
+        if (record.isMapped(header)) {
+            return record.get(header);
+        }
+        String bomHeader = "\uFEFF" + header;
+        if (record.isMapped(bomHeader)) {
+            return record.get(bomHeader);
+        }
+        throw new IllegalArgumentException("CSV 缺少字段：" + header + "，可用字段：" + record.toMap().keySet());
     }
 
     private Integer parseInt(String value) {

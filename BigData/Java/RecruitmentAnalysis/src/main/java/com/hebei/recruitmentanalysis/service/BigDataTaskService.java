@@ -3,9 +3,11 @@ package com.hebei.recruitmentanalysis.service;
 import com.hebei.recruitmentanalysis.model.vo.TaskResultVO;
 
 public interface BigDataTaskService {
-    TaskResultVO refreshBigDataPipeline();
+    TaskResultVO startRefreshBigDataPipeline();
 
-    TaskResultVO uploadCsvToHdfs();
+    TaskResultVO startUploadCsvToHdfs();
 
-    TaskResultVO executeHiveAnalysis();
+    TaskResultVO startExecuteHiveAnalysis();
+
+    TaskResultVO getTaskStatus(String taskId);
 }

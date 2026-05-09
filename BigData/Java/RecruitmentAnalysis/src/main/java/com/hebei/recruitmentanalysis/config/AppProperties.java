@@ -25,6 +25,7 @@ public class AppProperties {
         private String remotePassword;
         private String remoteWorkDir;
         private String hdfsInputDir;
+        private String hdfsCommand = "hdfs";
         private String hiveDatabase;
         private String hiveCommand = "hive";
     }

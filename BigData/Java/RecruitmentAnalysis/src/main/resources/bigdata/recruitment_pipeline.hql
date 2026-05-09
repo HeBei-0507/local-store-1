@@ -25,9 +25,8 @@ CREATE EXTERNAL TABLE ods_jobs (
 )
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
 WITH SERDEPROPERTIES (
-  'separatorChar' = ',',
-  'quoteChar' = '"',
-  'escapeChar' = '\\'
+  "separatorChar" = ",",
+  "quoteChar" = "\""
 )
 STORED AS TEXTFILE
 LOCATION '__HDFS_INPUT_DIR__/jobs'
@@ -53,9 +52,8 @@ CREATE EXTERNAL TABLE ods_candidates (
 )
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
 WITH SERDEPROPERTIES (
-  'separatorChar' = ',',
-  'quoteChar' = '"',
-  'escapeChar' = '\\'
+  "separatorChar" = ",",
+  "quoteChar" = "\""
 )
 STORED AS TEXTFILE
 LOCATION '__HDFS_INPUT_DIR__/candidates'
@@ -77,9 +75,8 @@ CREATE EXTERNAL TABLE ods_applications (
 )
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
 WITH SERDEPROPERTIES (
-  'separatorChar' = ',',
-  'quoteChar' = '"',
-  'escapeChar' = '\\'
+  "separatorChar" = ",",
+  "quoteChar" = "\""
 )
 STORED AS TEXTFILE
 LOCATION '__HDFS_INPUT_DIR__/applications'

@@ -56,17 +56,15 @@ public class AnalysisRepositoryImpl implements AnalysisRepository {
 
     @Override
     public List<NameValueVO> topSkills(int limit) {
-        return queryNameValue("""
-                SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(j.skills, ',', n.n), ',', -1)) AS name, COUNT(*) AS value
-                FROM raw_jobs j
-                JOIN (
-                    SELECT 1 AS n UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL
-                    SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10
-                ) n ON CHAR_LENGTH(j.skills) - CHAR_LENGTH(REPLACE(j.skills, ',', '')) >= n.n - 1
-                GROUP BY name
-                HAVING name <> ''
-                ORDER BY value DESC
-                LIMIT """ + limit);
+        return queryNameValue(
+                "SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(j.skills, ',', n.n), ',', -1)) AS name, COUNT(*) AS value " +
+                "FROM raw_jobs j " +
+                "JOIN (" +
+                " SELECT 1 AS n UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL" +
+                " SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10" +
+                ") n ON CHAR_LENGTH(j.skills) - CHAR_LENGTH(REPLACE(j.skills, ',', '')) >= n.n - 1 " +
+                "GROUP BY name HAVING name <> '' ORDER BY value DESC LIMIT " + limit
+        );
     }
 
     @Override
@@ -106,44 +104,44 @@ public class AnalysisRepositoryImpl implements AnalysisRepository {
 
     @Override
     public List<NameValueVO> preferredCityTop(int limit) {
-        return queryNameValue("""
-                SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(preferred_cities, ',', n.n), ',', -1)) AS name, COUNT(*) AS value
-                FROM raw_candidates
-                JOIN (
-                    SELECT 1 AS n UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5
-                ) n ON CHAR_LENGTH(preferred_cities) - CHAR_LENGTH(REPLACE(preferred_cities, ',', '')) >= n.n - 1
-                GROUP BY name
-                HAVING name <> ''
-                ORDER BY value DESC
-                LIMIT """ + limit);
+        return queryNameValue(
+                "SELECT city AS name, COUNT(*) AS value FROM (" +
+                " SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(rc.preferred_cities, ',', n.n), ',', -1)) AS city" +
+                " FROM raw_candidates rc" +
+                " JOIN (" +
+                "  SELECT 1 AS n UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5" +
+                " ) n ON CHAR_LENGTH(rc.preferred_cities) - CHAR_LENGTH(REPLACE(rc.preferred_cities, ',', '')) >= n.n - 1" +
+                ") t WHERE city <> '' GROUP BY city ORDER BY value DESC LIMIT " + limit
+        );
     }
 
     @Override
     public List<NameValueVO> preferredCategoryTop(int limit) {
-        return queryNameValue("""
-                SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(preferred_categories, ',', n.n), ',', -1)) AS name, COUNT(*) AS value
-                FROM raw_candidates
-                JOIN (
-                    SELECT 1 AS n UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5
-                ) n ON CHAR_LENGTH(preferred_categories) - CHAR_LENGTH(REPLACE(preferred_categories, ',', '')) >= n.n - 1
-                GROUP BY name
-                HAVING name <> ''
-                ORDER BY value DESC
-                LIMIT """ + limit);
+        return queryNameValue(
+                "SELECT category AS name, COUNT(*) AS value FROM (" +
+                " SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(rc.preferred_categories, ',', n.n), ',', -1)) AS category" +
+                " FROM raw_candidates rc" +
+                " JOIN (" +
+                "  SELECT 1 AS n UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5" +
+                " ) n ON CHAR_LENGTH(rc.preferred_categories) - CHAR_LENGTH(REPLACE(rc.preferred_categories, ',', '')) >= n.n - 1" +
+                ") t WHERE category <> '' GROUP BY category ORDER BY value DESC LIMIT " + limit
+        );
     }
 
     @Override
     public List<NameValueVO> expectedSalaryRange() {
         return queryNameValue("""
-                SELECT CASE
-                         WHEN expected_salary_avg < 8000 THEN '8k以下'
-                         WHEN expected_salary_avg < 15000 THEN '8k-15k'
-                         WHEN expected_salary_avg < 25000 THEN '15k-25k'
-                         ELSE '25k以上'
-                       END AS name,
-                       COUNT(*) AS value
-                FROM raw_candidates
-                GROUP BY name
+                SELECT salary_range AS name, COUNT(*) AS value
+                FROM (
+                    SELECT CASE
+                             WHEN expected_salary_avg < 8000 THEN '8k以下'
+                             WHEN expected_salary_avg < 15000 THEN '8k-15k'
+                             WHEN expected_salary_avg < 25000 THEN '15k-25k'
+                             ELSE '25k以上'
+                           END AS salary_range
+                    FROM raw_candidates
+                ) t
+                GROUP BY salary_range
                 ORDER BY value DESC
                 """);
     }
