@@ -1,0 +1,152 @@
+:root {
+  color: #e5eefb;
+  background: #08111f;
+  font-family: 'Microsoft YaHei', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1280px;
+  background: linear-gradient(135deg, #07101d, #0d1f38 55%, #0a1730);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.layout-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.layout-sidebar {
+  width: 240px;
+  padding: 24px 18px;
+  background: rgba(6, 14, 28, 0.92);
+  border-right: 1px solid rgba(90, 141, 238, 0.18);
+}
+
+.logo-block h2,
+.layout-header h1,
+.panel-title,
+.stat-card strong {
+  margin: 0;
+}
+
+.logo-block p,
+.layout-header span,
+.stat-card span,
+.task-desc,
+.output-box {
+  color: #9eb2d4;
+}
+
+.logo-block {
+  margin-bottom: 28px;
+}
+
+.menu-panel {
+  border-right: none;
+  background: transparent;
+}
+
+.menu-panel .el-menu-item {
+  color: #d3ddf0;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.menu-panel .el-menu-item.is-active {
+  background: linear-gradient(90deg, rgba(47, 124, 246, 0.88), rgba(83, 161, 255, 0.78));
+  color: #fff;
+}
+
+.layout-main {
+  flex: 1;
+  padding: 24px;
+}
+
+.layout-header {
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  background: rgba(13, 25, 46, 0.82);
+  border: 1px solid rgba(88, 127, 193, 0.2);
+  border-radius: 18px;
+}
+
+.layout-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stats-grid,
+.panel-grid,
+.task-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.panel-grid.two-cols {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.stat-card,
+.panel-card,
+.task-card {
+  background: rgba(12, 24, 43, 0.85);
+  border: 1px solid rgba(72, 116, 181, 0.22);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 28px;
+  color: #ffffff;
+}
+
+.panel-title {
+  margin-bottom: 14px;
+  font-size: 18px;
+  color: #f3f7ff;
+}
+
+.chart-box {
+  width: 100%;
+}
+
+.task-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.task-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.output-box {
+  white-space: pre-wrap;
+  min-height: 220px;
+  max-height: 420px;
+  overflow: auto;
+  background: rgba(4, 10, 20, 0.85);
+  border-radius: 14px;
+  padding: 16px;
+  line-height: 1.6;
+}
+
+.loading-box {
+  padding: 60px 0;
+}
